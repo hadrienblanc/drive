@@ -3,6 +3,15 @@ entries:
   drive:
   - apiVersion: v2
     appVersion: latest
+    created: "2026-12-16T00:22:36.361791462Z"
+    digest: 1cbb3a242dd909cc0d9fe25b183e9b1a6334896a9cdfe0356460f453e79905da
+    name: drive
+    type: application
+    urls:
+    - https://hadrienblanc.github.io/drive/drive-1.2.0.tgz
+    version: 1.2.0
+  - apiVersion: v2
+    appVersion: latest
     created: "2026-02-25T14:48:36.814332312Z"
     digest: a9d4e8315c9f8497db0b83156530a6ad9d2d690ea7540666f3e726c9c73d0950
     name: drive
@@ -280,4 +289,4 @@ entries:
     urls:
     - https://suitenumerique.github.io/drive/drive-0.0.1.tgz
     version: 0.0.1
-generated: "2026-02-25T14:48:36.812403616Z"
+generated: "2026-12-16T00:22:36.360282879Z"
