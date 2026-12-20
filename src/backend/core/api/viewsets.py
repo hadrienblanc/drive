@@ -1824,11 +1824,7 @@ class ItemViewSet(
         # of each other. In this case we want to keep only the highest ancestors.
         root_paths = utils.filter_root_paths(sorted(top_level_paths, key=str), skip_sorting=True)
 
-        path_list = db.Q()
-        for top_level_item in root_paths:
-            path_list |= db.Q(path__descendants=top_level_item)
-
-        queryset = queryset.filter(path_list)
+        queryset = queryset.filter(models.IdInSubtrees(db.F("id"), root_paths))
 
         # use indexed search ONLY when the feature flag is enabled
         if indexer and settings.FEATURES_INDEXED_SEARCH is True:

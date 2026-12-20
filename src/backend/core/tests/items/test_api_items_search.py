@@ -3,6 +3,8 @@
 
 import random
 
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
 import pytest
@@ -1141,3 +1143,22 @@ def test_api_items_search_parents_readable_only(
     assert [parent["id"] for parent in results[0]["parents"]] == [
         str(folders[level].id) for level in expected_parent_levels
     ]
+
+
+def test_api_items_search_uses_path_ranges():
+    """The search should find the items as path ranges, not with one GiST scan per root."""
+    user = factories.UserFactory()
+    roots = factories.ItemFactory.create_batch(2, type=models.ItemTypeChoices.FOLDER, users=[user])
+    child = factories.ItemFactory(parent=roots[0], type=models.ItemTypeChoices.FOLDER)
+    factories.ItemFactory(type=models.ItemTypeChoices.FOLDER)
+
+    client = APIClient()
+    client.force_login(user)
+    with CaptureQueriesContext(connection) as queries:
+        response = client.get("/api/v1.0/items/search/")
+
+    assert response.status_code == 200
+    assert {item["id"] for item in response.json()["results"]} == {
+        str(item.id) for item in [*roots, child]
+    }
+    assert not any("<@" in query["sql"] for query in queries.captured_queries)

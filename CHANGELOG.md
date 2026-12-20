@@ -8,6 +8,10 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- ⚡️(backend) use path ranges to find the items of a search
+
 ## [v1.4.0] - 2026-12-21
 
 ### Added
